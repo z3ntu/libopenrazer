@@ -91,6 +91,9 @@ void DevicePrivate::setupCapabilities()
         supportedFeatures.append("low_battery_threshold");
     if (hasCapabilityInternal("razer.device.power", "getIdleTime"))
         supportedFeatures.append("idle_time");
+    if (hasCapabilityInternal("razer.device.misc", "setHyperPollingPair")
+        && hasCapabilityInternal("razer.device.misc", "setHyperPollingUnpair"))
+        supportedFeatures.append("hyperpolling_pair");
 
     // razer.device.lighting.chroma more than only the normal fx, so check for methods directly
     if (hasCapabilityInternal("razer.device.lighting.chroma", "setNone")
@@ -353,6 +356,18 @@ void Device::defineCustomFrame(uchar row, uchar startColumn, uchar endColumn, QV
     if (dims.size() != 2)
         throw DBusException("Invalid return array from getMatrixDimensions", "The getMatrixDimensions return array has an invalid size.");
     return { static_cast<uchar>(dims[0]), static_cast<uchar>(dims[1]) };
+}
+
+void Device::setHyperPollingPair(const QString &pid)
+{
+    QDBusReply<void> reply = d->deviceMiscIface()->call("setHyperPollingPair", QVariant::fromValue(pid));
+    handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+void Device::setHyperPollingUnpair(const QString &pid)
+{
+    QDBusReply<void> reply = d->deviceMiscIface()->call("setHyperPollingUnpair", QVariant::fromValue(pid));
+    handleDBusReply(reply, Q_FUNC_INFO);
 }
 
 QDBusInterface *DevicePrivate::deviceMiscIface()

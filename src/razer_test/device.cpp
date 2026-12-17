@@ -211,6 +211,18 @@ void Device::defineCustomFrame(uchar row, uchar startColumn, uchar endColumn, QV
     return handleDBusVariant<::openrazer::MatrixDimensions>(reply, d->deviceIface()->lastError(), Q_FUNC_INFO);
 }
 
+void Device::setHyperPollingPair(const QString &pid)
+{
+    Q_UNUSED(pid);
+    // TODO Needs implementation
+}
+
+void Device::setHyperPollingUnpair(const QString &pid)
+{
+    Q_UNUSED(pid);
+    // TODO Needs implementation
+}
+
 QDBusInterface *DevicePrivate::deviceIface()
 {
     if (iface == nullptr) {
