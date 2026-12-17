@@ -94,6 +94,8 @@ void DevicePrivate::setupCapabilities()
     if (hasCapabilityInternal("razer.device.misc", "setHyperPollingPair")
         && hasCapabilityInternal("razer.device.misc", "setHyperPollingUnpair"))
         supportedFeatures.append("hyperpolling_pair");
+    if (hasCapabilityInternal("razer.device.misc", "getHyperPollingPairedDevices"))
+        supportedFeatures.append("hyperpolling_paired_devices");
 
     // razer.device.lighting.chroma more than only the normal fx, so check for methods directly
     if (hasCapabilityInternal("razer.device.lighting.chroma", "setNone")
@@ -368,6 +370,12 @@ void Device::setHyperPollingUnpair(const QString &pid)
 {
     QDBusReply<void> reply = d->deviceMiscIface()->call("setHyperPollingUnpair", QVariant::fromValue(pid));
     handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+QStringList Device::getHyperPollingPairedDevices()
+{
+    QDBusReply<QStringList> reply = d->deviceMiscIface()->call("getHyperPollingPairedDevices");
+    return handleDBusReply(reply, Q_FUNC_INFO);
 }
 
 QDBusInterface *DevicePrivate::deviceMiscIface()

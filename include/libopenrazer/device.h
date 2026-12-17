@@ -9,6 +9,7 @@
 
 #include <QDBusInterface>
 #include <QObject>
+#include <QStringList>
 
 namespace libopenrazer {
 
@@ -219,6 +220,13 @@ public:
      * \sa setHyperPollingPair()
      */
     virtual void setHyperPollingUnpair(const QString &pid) = 0;
+
+    /*!
+     * Returns the list of USB product IDs (e.g. `0x00CD`) of wireless peripherals currently paired with the device.
+     *
+     * \sa setHyperPollingPair(), setHyperPollingUnpair()
+     */
+    virtual QStringList getHyperPollingPairedDevices() = 0;
 };
 
 namespace openrazer {
@@ -263,6 +271,7 @@ public:
     ::openrazer::MatrixDimensions getMatrixDimensions() override;
     void setHyperPollingPair(const QString &pid) override;
     void setHyperPollingUnpair(const QString &pid) override;
+    QStringList getHyperPollingPairedDevices() override;
 
 private:
     DevicePrivate *d;
@@ -315,6 +324,7 @@ public:
     ::openrazer::MatrixDimensions getMatrixDimensions() override;
     void setHyperPollingPair(const QString &pid) override;
     void setHyperPollingUnpair(const QString &pid) override;
+    QStringList getHyperPollingPairedDevices() override;
 
 private:
     DevicePrivate *d;

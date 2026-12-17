@@ -223,6 +223,12 @@ void Device::setHyperPollingUnpair(const QString &pid)
     // TODO Needs implementation
 }
 
+QStringList Device::getHyperPollingPairedDevices()
+{
+    // TODO Needs implementation
+    return {};
+}
+
 QDBusInterface *DevicePrivate::deviceIface()
 {
     if (iface == nullptr) {
