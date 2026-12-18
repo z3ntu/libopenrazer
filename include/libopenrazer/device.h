@@ -9,6 +9,7 @@
 
 #include <QDBusInterface>
 #include <QObject>
+#include <QStringList>
 
 namespace libopenrazer {
 
@@ -205,6 +206,27 @@ public:
      * \sa defineCustomFrame()
      */
     virtual ::openrazer::MatrixDimensions getMatrixDimensions() = 0;
+
+    /*!
+     * Initiates wireless pairing with a peripheral identified by its USB product ID (e.g. `0x00CD`).
+     *
+     * \sa setHyperPollingUnpair()
+     */
+    virtual void setHyperPollingPair(const QString &pid) = 0;
+
+    /*!
+     * Unpairs a wireless peripheral identified by its USB product ID (e.g. `0x00CD`).
+     *
+     * \sa setHyperPollingPair()
+     */
+    virtual void setHyperPollingUnpair(const QString &pid) = 0;
+
+    /*!
+     * Returns the list of USB product IDs (e.g. `0x00CD`) of wireless peripherals currently paired with the device.
+     *
+     * \sa setHyperPollingPair(), setHyperPollingUnpair()
+     */
+    virtual QStringList getHyperPollingPairedDevices() = 0;
 };
 
 namespace openrazer {
@@ -247,6 +269,9 @@ public:
     void displayCustomFrame() override;
     void defineCustomFrame(uchar row, uchar startColumn, uchar endColumn, QVector<::openrazer::RGB> colorData) override;
     ::openrazer::MatrixDimensions getMatrixDimensions() override;
+    void setHyperPollingPair(const QString &pid) override;
+    void setHyperPollingUnpair(const QString &pid) override;
+    QStringList getHyperPollingPairedDevices() override;
 
 private:
     DevicePrivate *d;
@@ -297,6 +322,9 @@ public:
     void displayCustomFrame() override;
     void defineCustomFrame(uchar row, uchar startColumn, uchar endColumn, QVector<::openrazer::RGB> colorData) override;
     ::openrazer::MatrixDimensions getMatrixDimensions() override;
+    void setHyperPollingPair(const QString &pid) override;
+    void setHyperPollingUnpair(const QString &pid) override;
+    QStringList getHyperPollingPairedDevices() override;
 
 private:
     DevicePrivate *d;
