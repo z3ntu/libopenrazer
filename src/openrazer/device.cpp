@@ -8,8 +8,6 @@
 
 #include <QDBusReply>
 #include <QDomDocument>
-#include <QJsonDocument>
-#include <QJsonObject>
 #include <QVector>
 
 namespace libopenrazer {
@@ -145,9 +143,8 @@ bool Device::hasFeature(const QString &featureStr)
 
 QString Device::getDeviceImageUrl()
 {
-    QDBusReply<QString> reply = d->deviceMiscIface()->call("getRazerUrls");
-    QString json = handleDBusReply(reply, Q_FUNC_INFO);
-    return QJsonDocument::fromJson(json.toUtf8()).object().value("top_img").toString();
+    QDBusReply<QString> reply = d->deviceMiscIface()->call("getDeviceImage");
+    return handleDBusReply(reply, Q_FUNC_INFO);
 }
 
 // ----- DBUS METHODS -----
